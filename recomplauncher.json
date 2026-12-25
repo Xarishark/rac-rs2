@@ -6,9 +6,9 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your disc image (.iso) of Ratchet & Clank 2 for PlayStation 2: the PAL / Europe release v1.00 (serial SCES-51607) or Going Commando USA v2.00 (serial SCUS-97268). Other versions are not supported yet.",
+      "label": "Your disc image (.iso) of Ratchet & Clank 2 for PlayStation 2: the PAL / Europe release v1.00 (serial SCES-51607), Going Commando USA v2.00 (serial SCUS-97268) or the Japanese release v1.00 (serial SCPS-15056). Other versions are not supported yet.",
       "formats": [{ "type": "file", "extensions": ["iso"] }],
-      "check": { "ids": ["SCES-51607", "SCUS-97268"] },
+      "check": { "ids": ["SCES-51607", "SCUS-97268", "SCPS-15056"] },
       "dumps": [
         { "name": "Europe (SCES-51607)", "size": 3548545024, "crc32": "36ec8963" },
         { "name": "USA v2.00 (SCUS-97268)", "size": 3824615424, "crc32": "98197b41" }
