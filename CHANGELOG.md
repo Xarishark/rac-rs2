@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.1
+
+- A fix release for v0.4.0. Updating keeps your saves and settings.
+- Fixed: very low FPS or slow motion after v0.4.0 on some CPUs. The new AVX2 character-animation code is now off by default, so `SKINFF_AVX2=0` is no longer needed. RAC-RS Launcher 0.1.13 has a Settings checkbox "AVX2 skinning (experimental)" to turn it back on; leave it off unless you have tested it, it can cause extreme slowdown on some CPUs.
+- Fixed: the effects RAC-RS 2 shares with RAC-RS (water, lava, steam and craters) get the same fixes as RAC-RS v0.7.1, for example craters next to a lava sea stay above the lava.
+- Changed: quick save and quick load (F5 / F9) now share their code with RAC-RS; nothing changes in how they work.
+
+## v0.4.0
+
+- Adds support for Japanese discs, new upgrade animations and updated explosion and electrical effects.
+- Upgrade animations now queue simultaneous gains. Look for new effects on Siberius and in the Joba arena. Performance varies by planet.
+- Optional Arsenal Mastery now lets you switch between damage per level and node unlocks with shared XP. Enable only the unified version.
+
 ## v0.3.0 (2026-12-06)
 
 Modern 2.0 menus, two Arsenal Mastery mods, an over-the-shoulder camera, snow and sand you can dig, a better mod loader and a round of fixes. Compared with v0.2.0, the last public version.

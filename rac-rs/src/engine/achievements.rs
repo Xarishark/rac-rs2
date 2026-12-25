@@ -12,11 +12,13 @@
 //!
 //! The detector reads retail RAM only (`AchPack::read`, once per field from the worker, no RAM writes: RAM hashes unchanged).
 mod badge;
+pub mod popup;
 pub mod icons;
 mod screen;
 mod store;
 mod toast;
 mod view;
+mod words;
 mod writer;
 #[cfg(test)]
 mod icon_tests;
@@ -59,6 +61,10 @@ impl Grade {
 			Grade::Gold => "GOLD",
 			Grade::Platinum => "PLATINUM",
 		}
+	}
+	/// [JP19 X2] `label` in a PAL language (0 en, 1 fr, 2 de, 3 es, 4 it) for the HUD-pass pop-up and list.
+	pub(crate) fn label_in(self, lang: usize) -> &'static str {
+		words::grade(self, lang)
 	}
 	pub fn colour(self) -> [f32; 3] {
 		match self {
@@ -215,6 +221,11 @@ impl Latch {
 		}
 		self.owns_f6.store(owns_f6, Ordering::Relaxed);
 	}
+	/// [b157 Q] Latches "cheated" with `why` without touching `owns_f6` (a state start: the debug keys' own switch is not its business).
+	pub(crate) fn latch(&self, why: CheatCause) {
+		self.cheated.store(true, Ordering::Relaxed);
+		self.cause.fetch_max(why as u8, Ordering::Relaxed);
+	}
 	pub(crate) fn cause(&self) -> CheatCause {
 		match self.cause.load(Ordering::Relaxed) {
 			3 => CheatCause::Debug,
@@ -241,6 +252,11 @@ pub fn note_cheats(on: bool, owns_f6: bool) {
 /// [b60 S] `note_cheats` with the cause (R&C2: Debug mode / old quick save / state start).
 pub fn note_cheats_why(on: bool, owns_f6: bool, why: CheatCause) {
 	CHEATS.note_why(on, owns_f6, why);
+}
+
+/// [b157 Q] A state start that is not the player's own play (`quicksave::note_state_start`): latched cheated, `owns_f6` unchanged.
+pub fn latch_cheated(why: CheatCause) {
+	CHEATS.latch(why);
 }
 
 /// [b60 S] Why the session is latched cheated (`CheatCause::None` = it is not).
