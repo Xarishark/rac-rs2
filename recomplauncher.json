@@ -22,7 +22,8 @@
     "done": ["{install}/generated/built_version.txt", "{install}/generated/play.cfg"]
   },
   "start": {
-    "program": ["build/release/rac2-play.exe", "build/release/rac2-play"]
+    "program": ["build/release/rac2-play.exe", "build/release/rac2-play"],
+    "opens": "game"
   },
   "config": [
     {
@@ -87,7 +88,13 @@
     "2": "It couldn't find your disc image, or the game isn't set up yet. Pick your disc again on the game's page and set it up."
   },
   "system": {
-    "windows": { "version": "10" },
-    "linux": { "glibc": "2.28" }
+    "windows": {
+      "version": "10",
+      "minimum": {
+        "gpu": "A graphics card with Vulkan or DirectX 12 support",
+        "storage": "About 5 GB of free disk space"
+      }
+    },
+    "linux": { "glibc": "2.28", "minimum": { "os": "Linux (x86-64)", "gpu": "A Vulkan driver" } }
   }
 }
