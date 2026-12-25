@@ -15,6 +15,7 @@ release_files.txt lists exactly the files they hold. Upload all three to the Git
 The files are taken from git (git archive of --ref, default HEAD), not from the working folder: the same bytes and the same
 executable bits as the repository, whatever line ends (core.autocrlf is turned off for it) or file modes the checkout has.
 Only the Windows scripts (.cmd, .ps1) are changed: they get CRLF line ends, as in the earlier releases. The .sh scripts keep LF.
+A listed file that git does not have (RELEASE.md, the release notes) is taken from the working folder, and the script says so.
 """
 import argparse
 import io
@@ -86,9 +87,19 @@ def main():
             fail('%s is not in %s' % (need, a.ref))
     version = files['VERSION'][2].decode('utf-8-sig').strip()
     listed = [l.strip() for l in files['release_files.txt'][2].decode('utf-8-sig').splitlines() if l.strip()]
-    missing = [p for p in listed if p not in files]
+    missing = []
+    for p in listed:
+        if p in files:
+            continue
+        local = os.path.join(ROOT, p)
+        if not os.path.isfile(local):
+            missing.append(p)
+            continue
+        with open(local, 'rb') as f:
+            files[p] = (0o644, int(os.path.getmtime(local)), f.read())
+        print('  %s is not in git at %s: taken from the working folder' % (p, a.ref))
     if missing:
-        fail('release_files.txt lists files that %s does not have: %s' % (a.ref, ', '.join(missing[:10])))
+        fail('release_files.txt lists files that neither %s nor the working folder has: %s' % (a.ref, ', '.join(missing[:10])))
     if 'recomplauncher.json' not in listed:
         fail('release_files.txt does not list recomplauncher.json (RecompLauncher reads it from the top of the release)')
     os.makedirs(a.out, exist_ok=True)
